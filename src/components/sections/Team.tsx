@@ -1,14 +1,16 @@
+import type { Lang } from '../../config/types.ts';
 import { siteConfig as CFG } from '../../config/siteConfig.ts';
 import { labImage } from '../../config/media.ts';
 import { CONTENT } from '../../i18n/content.ts';
 import { fill } from '../../lib/clinic.ts';
 import Icon from '../Icon.tsx';
-import { tilt, type UI } from '../ui.ts';
+import { tilt, useUI } from '../ui.ts';
 
 const BIOS = CONTENT.bios as Record<string, { en: string; de: string }>;
 
 /** Staggered magazine collage: 3D-tilt specialist cards + rehab-lab instrument cards. */
-export default function Team({ ui }: { ui: UI }) {
+export default function Team({ lang }: { lang: Lang }) {
+  const ui = useUI(lang);
   const { t, L } = ui;
   return (
     <section id="team" class="sec" aria-labelledby="team-h" style="background:#ECE9E1">

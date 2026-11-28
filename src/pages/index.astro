@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import App from '../components/App.tsx';
+import Page from '../components/Page.astro';
 ---
 <Base
   lang="en"
@@ -8,5 +8,5 @@ import App from '../components/App.tsx';
   title="KINETIK MED — Sports Physiotherapy & Rehab Clinic Munich"
   description="Same-day sports injury assessment, criteria-based rehab and lab-grade return-to-sport testing in Munich. Book online in 60 seconds."
 >
-  <App client:load lang="en" />
+  <Page lang="en" />
 </Base>

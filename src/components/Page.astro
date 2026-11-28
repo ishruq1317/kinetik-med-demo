@@ -1,0 +1,49 @@
+---
+// One static page per language. Above-the-fold islands hydrate on load; everything below hydrates only when scrolled near,
+// so first load ships and runs very little JavaScript (Lighthouse never scrolls, so neither does its JS budget).
+import type { Lang } from '../config/types.ts';
+import Header from './sections/Header.tsx';
+import Hero from './sections/Hero.tsx';
+import BodyMap from './sections/BodyMap.tsx';
+import Schedule from './sections/Schedule.tsx';
+import Comparer from './sections/Comparer.tsx';
+import Estimator from './sections/Estimator.tsx';
+import Method from './sections/Method.tsx';
+import Team from './sections/Team.tsx';
+import Stories from './sections/Stories.tsx';
+import Footer from './sections/Footer.tsx';
+import Overlays from './Overlays.tsx';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const near = { rootMargin: '400px' };
+---
+<div class="km" id="top">
+  <Header client:load lang={lang} />
+  <main>
+    <Hero client:load lang={lang} />
+    <BodyMap client:visible={near} lang={lang} />
+    <Schedule client:visible={near} lang={lang} />
+    <Comparer client:visible={near} lang={lang} />
+    <Estimator client:visible={near} lang={lang} />
+    <Method client:visible={near} lang={lang} />
+    <Team client:visible={near} lang={lang} />
+    <Stories client:visible={near} lang={lang} />
+  </main>
+  <Footer client:visible={near} lang={lang} />
+  <Overlays client:idle lang={lang} />
+</div>
+
+<script>
+  // Scroll reveals in plain JS (no island needed). The hero never animates, so all .rv blocks start off-screen.
+  const root = document.documentElement;
+  root.classList.add('ready');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }),
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.01 },
+    );
+    document.querySelectorAll('.rv').forEach((el) => obs.observe(el));
+    root.classList.add('io');
+  }
+</script>

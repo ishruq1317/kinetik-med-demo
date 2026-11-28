@@ -1,10 +1,12 @@
+import type { Lang } from '../../config/types.ts';
 import { useState } from 'preact/hooks';
 import { siteConfig as CFG } from '../../config/siteConfig.ts';
 import { estimate, fill, find } from '../../lib/clinic.ts';
 import Icon from '../Icon.tsx';
-import { mag, type UI } from '../ui.ts';
+import { mag, useUI } from '../ui.ts';
 
-export default function Estimator({ ui }: { ui: UI }) {
+export default function Estimator({ lang }: { lang: Lang }) {
+  const ui = useUI(lang);
   const { t, L } = ui;
   const [prog, setProg] = useState('acute');
   const [pkgIdx, setPkgIdx] = useState(1);

@@ -4,6 +4,7 @@ import { siteConfig as CFG } from '../config/siteConfig.ts';
 import type { I18n, Lang } from '../config/types.ts';
 import { T } from '../i18n/copy.ts';
 import { rollingDays, toIso, fromIso, type Taken } from '../lib/clinic.ts';
+import { bus, useNow, useTaken } from './bus.ts';
 
 export type Copy = (typeof T)['en'];
 export type LegalDoc = 'impressum' | 'privacy' | 'terms';
@@ -42,6 +43,11 @@ export function makeUI(lang: Lang, now: Date | null, taken: Taken, openBooking: 
     fd, dow, when: (iso, time) => `${fd(fromIso(iso), { weekday: 'long', day: 'numeric', month: 'long' })}, ${time}`,
     live: now ? { now, days: rollingDays(now), todayIso } : null, taken, openBooking,
   };
+}
+
+/** Per-island UI context: locale helpers + live clock + shared booked slots; booking goes through the bus. */
+export function useUI(lang: Lang): UI {
+  return makeUI(lang, useNow(), useTaken(), bus.book);
 }
 
 /* ---------- micro-interactions: magnetic CTAs + 3D tilt (desktop fine pointers, motion allowed) ---------- */

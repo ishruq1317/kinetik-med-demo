@@ -1,8 +1,9 @@
+import type { Lang } from '../../config/types.ts';
 import { useState } from 'preact/hooks';
 import { siteConfig as CFG } from '../../config/siteConfig.ts';
 import { fill, find } from '../../lib/clinic.ts';
 import Icon from '../Icon.tsx';
-import { mag, type UI } from '../ui.ts';
+import { mag, useUI } from '../ui.ts';
 
 /** Hand-drawn symmetric anatomical silhouette (viewBox 240×520); hotspots are positioned in % of this box. */
 const BODY = 'M110 84 C110 92 104 96 94 98 C82 101 72 104 68 114 C62 128 60 150 58 172 C56 190 52 206 50 222 C46 244 44 262 42 282 C40 292 38 302 42 310 C46 316 54 314 54 304 C54 296 56 288 58 280 C62 258 66 240 70 222 C74 204 78 186 80 168 C82 156 84 146 86 140 C88 168 90 200 92 232 C90 246 86 258 86 272 C86 300 90 330 94 360 C96 380 94 400 94 420 C94 440 98 460 100 474 C100 486 90 494 86 502 C84 508 92 510 104 508 C110 506 112 498 110 488 C108 470 110 450 112 430 C114 410 114 390 112 372 C112 340 116 310 118 286 C119 282 121 282 122 286 C124 310 128 340 128 372 C126 390 126 410 128 430 C130 450 132 470 130 488 C128 498 130 506 136 508 C148 510 156 508 154 502 C150 494 140 486 140 474 C142 460 146 440 146 420 C146 400 144 380 146 360 C150 330 154 300 154 272 C154 258 150 246 148 232 C150 200 152 168 154 140 C156 146 158 156 160 168 C162 186 166 204 170 222 C174 240 178 258 182 280 C184 288 186 296 186 304 C186 314 194 316 198 310 C202 302 200 292 198 282 C196 262 194 244 190 222 C188 206 184 190 182 172 C180 150 178 128 172 114 C168 104 158 101 146 98 C136 96 130 92 130 84 Z';
@@ -20,7 +21,8 @@ function Figure({ on, back }: { on: boolean; back?: boolean }) {
   );
 }
 
-export default function BodyMap({ ui }: { ui: UI }) {
+export default function BodyMap({ lang }: { lang: Lang }) {
+  const ui = useUI(lang);
   const { t, L } = ui;
   const [view, setView] = useState<'front' | 'back'>('front');
   const [zoneId, setZoneId] = useState('knee');

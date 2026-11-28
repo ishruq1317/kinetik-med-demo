@@ -1,9 +1,12 @@
 import { siteConfig as CFG } from '../../config/siteConfig.ts';
 import { heroImage, labImage } from '../../config/media.ts';
-import type { LegalDoc, UI } from '../ui.ts';
+import type { Lang } from '../../config/types.ts';
+import { bus } from '../bus.ts';
+import { useUI } from '../ui.ts';
 
-export default function Footer({ ui, openLegal, openCookies }: { ui: UI; openLegal: (d: LegalDoc) => void; openCookies: () => void }) {
-  const { t, L } = ui;
+export default function Footer({ lang }: { lang: Lang }) {
+  const { t, L } = useUI(lang);
+  const openLegal = bus.legal, openCookies = bus.cookies;
   const c = CFG.clinic;
   return (
     <footer class="ftr">
