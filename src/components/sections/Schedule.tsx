@@ -44,11 +44,11 @@ export default function Schedule({ lang, page = false }: { lang: Lang; page?: bo
             <div class="neu neu-sq" role="group" aria-label={t.sch.date}>
               {live
                 ? live.days.map((d, i) => (
-                  <button type="button" class={`neu-opt day${i === dayIdx ? ' on' : ''}`} aria-pressed={i === dayIdx} aria-label={ui.fd(d, { weekday: 'long', day: 'numeric', month: 'long' })} onClick={() => setDayIdx(i)}>
-                    <small>{ui.dow(d)}</small><b>{ui.fd(d, { day: '2-digit', month: '2-digit' })}</b>
+                  <button type="button" class={`neu-opt day${i === dayIdx ? ' on' : ''}`} aria-pressed={i === dayIdx} onClick={() => setDayIdx(i)}>
+                    <small>{ui.dow(d)}</small><b>{ui.fd(d, { day: '2-digit', month: '2-digit' })}</b><span class="sr">{ui.fd(d, { weekday: 'long', day: 'numeric', month: 'long' })}</span>
                   </button>
                 ))
-                : [0, 1, 2, 3, 4].map(() => <span class="neu-opt day" aria-hidden="true"><small class="sk">&nbsp;</small><b class="sk">&nbsp;</b></span>)}
+                : [0, 1, 2, 3, 4].map(() => <span class="neu-opt day" aria-hidden="true"><small class="sk">Mon</small><b class="sk">00/00</b></span>)}
             </div>
           </div>
         </div>
@@ -65,12 +65,11 @@ export default function Schedule({ lang, page = false }: { lang: Lang; page?: bo
                       const st = other ? 'other' : sl.state;
                       const open = st === 'avail' || st === 'last';
                       const label = st === 'avail' ? `${short} · ${t.sch.stAvail}` : st === 'last' ? `${short} · ${t.sch.stLast}` : st === 'closed' ? t.sch.stClosed : st === 'other' ? short : t.sch.stBooked;
-                      const stText = st === 'avail' ? t.sch.stAvail : st === 'last' ? t.sch.stLast : st === 'closed' ? t.sch.stClosed : t.sch.stBooked;
                       return (
                         <button type="button" class={`slot ${st === 'avail' ? 's-av' : st === 'last' ? 's-last' : 's-bk'}`} aria-disabled={!open}
-                          aria-label={fill(t.sch.slotAria, { time: sl.time, th: th.name, mod: modName(sl.mod), state: stText })}
                           onClick={open ? () => ui.openBooking({ th: th.id, mod: sl.mod, date: sl.iso, time: sl.time }) : undefined}>
-                          <b>{sl.time}</b><span>{label}</span>
+                          {/* accessible name = visible text + therapist & full treatment (screen-reader only) */}
+                          <b>{sl.time}</b><span>{label}</span><span class="sr">, {th.name}, {modName(sl.mod)}</span>
                         </button>
                       );
                     })

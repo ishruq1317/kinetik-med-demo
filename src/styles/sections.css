@@ -439,3 +439,10 @@ textarea.inp{min-height:92px;resize:vertical}
 .next-link:hover .next-t .ic{transform:translate3d(8px,0,0)}
 .next-b{max-width:56ch;color:var(--ink-secondary)}
 @media (max-width:640px){.ftr-grid{grid-template-columns:minmax(0,1fr)}.ftr .lnk{overflow-wrap:anywhere}}
+/* a11y: footer column titles are h2 (heading order); lighter terracotta for contrast on graphite; equal-width day tabs (no CLS) */
+.ftr .ftr-h{margin:0 0 10px;font-family:var(--f-ui);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,244,239,.64)}
+.ftr .brand b i{color:#E9876B}
+.day{min-width:80px}
+.bm-detail h2{font-family:var(--f-display);font-weight:500;font-size:clamp(32px,3.6vw,52px);letter-spacing:-.02em;line-height:1;margin:10px 0 0}
+.tcard-b h2{margin:0;font-family:var(--f-display);font-weight:500;font-size:26px;letter-spacing:-.01em;line-height:1.15}
+.lcard h2{margin:10px 0 0;font-family:var(--f-display);font-weight:500;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.015em;line-height:1.1}
