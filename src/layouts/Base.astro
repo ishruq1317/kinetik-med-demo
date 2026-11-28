@@ -1,0 +1,64 @@
+---
+// Self-hosted fonts (no Google Fonts request → faster, and GDPR-safe for German clinics).
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '../styles/kinetik.css';
+import '../styles/sections.css';
+import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import jakartaUrl from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import { siteConfig } from '../config/siteConfig.ts';
+import { heroImage } from '../config/media.ts';
+import type { Lang } from '../config/types.ts';
+
+interface Props { lang: Lang; title: string; description: string; path: string }
+const { lang, title, description, path } = Astro.props;
+const site = (Astro.site?.toString() ?? '').replace(/\/$/, '');
+const c = siteConfig.clinic;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ['MedicalClinic', 'Physiotherapy'],
+  name: c.name,
+  url: site + path,
+  telephone: c.phone,
+  email: c.email,
+  image: heroImage.src,
+  address: { '@type': 'PostalAddress', streetAddress: c.street, postalCode: c.zip, addressLocality: c.city, addressCountry: 'DE' },
+  geo: { '@type': 'GeoCoordinates', latitude: c.lat, longitude: c.lng },
+  openingHours: ['Mo-Fr 08:00-20:00', 'Sa 09:00-14:00'],
+  priceRange: '€€',
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', bestRating: '5', ratingCount: '412' },
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F6F4EF" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={site + path} />
+    <link rel="alternate" hreflang="en" href={site + '/'} />
+    <link rel="alternate" hreflang="de" href={site + '/de/'} />
+    <link rel="alternate" hreflang="x-default" href={site + '/'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site + path} />
+    <meta property="og:image" content={heroImage.src} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jakartaUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preload" as="image" imagesrcset={heroImage.srcset} imagesizes={heroImage.sizes} fetchpriority="high" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
