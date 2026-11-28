@@ -1,10 +1,12 @@
+import type { Lang } from '../../config/types.ts';
 import { useState } from 'preact/hooks';
 import { siteConfig as CFG } from '../../config/siteConfig.ts';
 import { fill, find, isOpen, slotsFor } from '../../lib/clinic.ts';
-import type { UI } from '../ui.ts';
+import { useUI } from '../ui.ts';
 import { liveStats } from './live.ts';
 
-export default function Schedule({ ui }: { ui: UI }) {
+export default function Schedule({ lang }: { lang: Lang }) {
+  const ui = useUI(lang);
   const { t, L, live } = ui;
   const [modF, setModF] = useState('all');
   const [thF, setThF] = useState('all');

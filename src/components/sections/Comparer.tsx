@@ -1,12 +1,14 @@
+import type { Lang } from '../../config/types.ts';
 import { useRef, useState } from 'preact/hooks';
 import { fill } from '../../lib/clinic.ts';
 import Icon from '../Icon.tsx';
-import type { UI } from '../ui.ts';
+import { useUI } from '../ui.ts';
 
 const GRID = 'M0 75H800M0 150H800M0 225H800M0 300H800M0 375H800M100 0V450M200 0V450M300 0V450M500 0V450M600 0V450M700 0V450';
 
 /** Week-1 vs week-8 posture diagrams. Custom pointer drag (no re-render per frame) + an accessible range input for keyboards. */
-export default function Comparer({ ui }: { ui: UI }) {
+export default function Comparer({ lang }: { lang: Lang }) {
+  const ui = useUI(lang);
   const { t } = ui;
   const [pos, setPos] = useState(50);
   const box = useRef<HTMLDivElement>(null);

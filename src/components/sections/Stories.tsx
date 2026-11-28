@@ -1,9 +1,11 @@
+import type { Lang } from '../../config/types.ts';
 import { useState } from 'preact/hooks';
 import { CONTENT } from '../../i18n/content.ts';
 import Icon from '../Icon.tsx';
-import type { UI } from '../ui.ts';
+import { useUI } from '../ui.ts';
 
-export default function Stories({ ui }: { ui: UI }) {
+export default function Stories({ lang }: { lang: Lang }) {
+  const ui = useUI(lang);
   const { t, L } = ui;
   const [open, setOpen] = useState(0);
   return (

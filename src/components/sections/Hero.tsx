@@ -1,9 +1,11 @@
+import type { Lang } from '../../config/types.ts';
 import { heroImage } from '../../config/media.ts';
 import Icon from '../Icon.tsx';
-import { mag, type UI } from '../ui.ts';
+import { mag, useUI } from '../ui.ts';
 import { liveStats } from './live.ts';
 
-export default function Hero({ ui }: { ui: UI }) {
+export default function Hero({ lang }: { lang: Lang }) {
+  const ui = useUI(lang);
   const { t, L } = ui;
   const stats = liveStats(ui);
   const bookSameDay = () => {
