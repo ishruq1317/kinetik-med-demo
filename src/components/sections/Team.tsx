@@ -14,6 +14,7 @@ export default function Team({ lang, page = false }: { lang: Lang; page?: boolea
   // On its own page the section sits above the fold: its heading is the page <h1> and nothing waits for a scroll reveal.
   const rv = page ? '' : 'rv';
   const H = page ? 'h1' : 'h2';
+  const Sub = page ? 'h2' : 'h3'; // keep heading levels sequential under the page h1
   const { t, L } = ui;
   return (
     <section id="team" class="sec" aria-labelledby="team-h" style="background:#ECE9E1">
@@ -38,7 +39,7 @@ export default function Team({ lang, page = false }: { lang: Lang; page?: boolea
                   <b aria-hidden="true">{th.ini}</b>
                 </div>
                 <div class="tcard-b">
-                  <h3>{th.name}</h3>
+                  <Sub>{th.name}</Sub>
                   <div class="cred">{L(th.cred)}</div>
                   <p>{BIOS[th.id] ? L(BIOS[th.id]) : ''}</p>
                   <div class="row">
@@ -59,7 +60,7 @@ export default function Team({ lang, page = false }: { lang: Lang; page?: boolea
                     <img src={labImage.src} srcset={labImage.srcset} sizes={labImage.sizes} width={labImage.width} height={labImage.height} alt={L(labImage.alt)} loading="lazy" decoding="async" />
                   </div>
                 )}
-                <div><span class="mono">{L(l.tag)}</span><h3>{L(l.title)}</h3><p>{L(l.body)}</p></div>
+                <div><span class="mono">{L(l.tag)}</span><Sub>{L(l.title)}</Sub><p>{L(l.body)}</p></div>
                 <div class="big tab">{L(l.big)}<small>{L(l.unit)}</small></div>
               </article>
             </div>

@@ -20,11 +20,11 @@ export default function Footer({ lang }: { lang: Lang }) {
             <p>{c.street}, {c.zip} {c.city}<br /><a class="lnk" href={`tel:${c.phone}`}>{c.phoneDisp}</a> · <a class="lnk" href={`mailto:${c.email}`}>{c.email}</a></p>
           </div>
           <div>
-            <h4>{t.ftr.hours}</h4>
+            <h2 class="ftr-h">{t.ftr.hours}</h2>
             <div class="hours">{CFG.hours.flatMap((h) => [<span>{L(h.d)}</span>, <span class="tab">{L(h.h)}</span>])}</div>
           </div>
           <nav aria-label={t.ftr.explore}>
-            <h4>{t.ftr.explore}</h4>
+            <h2 class="ftr-h">{t.ftr.explore}</h2>
             <ul class="ftr-pages">
               {FEATURE_PAGES.map((p) => <li><a class="lnk" href={p.path[lang]}>{t.nav[NAV_LABEL[p.key as keyof typeof NAV_LABEL]]}</a></li>)}
             </ul>

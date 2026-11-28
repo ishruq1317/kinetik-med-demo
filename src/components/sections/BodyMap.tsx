@@ -26,6 +26,7 @@ export default function BodyMap({ lang, page = false }: { lang: Lang; page?: boo
   // On its own page the section sits above the fold: its heading is the page <h1> and nothing waits for a scroll reveal.
   const rv = page ? '' : 'rv';
   const H = page ? 'h1' : 'h2';
+  const Sub = page ? 'h2' : 'h3'; // keep heading levels sequential under the page h1
   const { t, L } = ui;
   const [view, setView] = useState<'front' | 'back'>('front');
   const [zoneId, setZoneId] = useState('knee');
@@ -70,7 +71,7 @@ export default function BodyMap({ lang, page = false }: { lang: Lang; page?: boo
           </div>
           <div class={`bm-detail ${rv}`} style="--d:1" aria-live="polite">
             <div class={`bm-body ${swap % 2 ? 'zb' : 'za'}`}>
-              <div><span class="lbl">{L(z.region)}</span><h3>{L(z.name)}</h3><p class="sub">{L(z.sub)}</p></div>
+              <div><span class="lbl">{L(z.region)}</span><Sub>{L(z.name)}</Sub><p class="sub">{L(z.sub)}</p></div>
               <div class="bm-cols">
                 <div><span class="lbl">{t.map.conditions}</span><ul class="cond">{L(z.conds).map((c) => <li>{c}</li>)}</ul></div>
                 <div>
