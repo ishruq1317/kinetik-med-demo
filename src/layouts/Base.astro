@@ -4,11 +4,12 @@ import '@fontsource-variable/fraunces/opsz.css';
 import '@fontsource-variable/fraunces/opsz-italic.css';
 import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
-import '@fontsource/jetbrains-mono/latin-500.css';
 import '../styles/kinetik.css';
 import '../styles/sections.css';
 import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 import jakartaUrl from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import frauncesItalicUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2?url';
+import monoUrl from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
 import { siteConfig } from '../config/siteConfig.ts';
 import { heroImage } from '../config/media.ts';
 import type { Lang } from '../config/types.ts';
@@ -54,6 +55,8 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={jakartaUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={frauncesItalicUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
     <link rel="preload" as="image" imagesrcset={heroImage.srcset} imagesizes={heroImage.sizes} fetchpriority="high" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
