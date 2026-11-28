@@ -365,3 +365,10 @@ textarea.inp{min-height:92px;resize:vertical}
 .nav a{white-space:nowrap;padding:10px 10px}
 @media (max-width:1400px){.hdr-live{display:none}}
 @media (max-width:640px){.bm-card .neu{display:grid;grid-template-columns:1fr 1fr;width:100%}.bm-card .neu-opt{padding:6px 10px;font-size:13px;line-height:1.2}}
+/* perf: skeletons pulse opacity (compositor-only) instead of animating background-position (main-thread paint) */
+@keyframes kmPulse{50%{opacity:.45}}
+.media::before{background:#ECE9E1;animation:kmPulse 1.4s ease-in-out infinite}
+.sk,.slot.sk-slot{background:rgba(24,28,27,.08);animation:kmPulse 1.4s ease-in-out infinite}
+.glass-dark .sk{background:rgba(246,244,239,.16)}
+.lmedia{background:#E2DED4;animation:none}
+.lmedia::before{content:"";position:absolute;inset:0;background:#ECE9E1;animation:kmPulse 1.4s ease-in-out 4}

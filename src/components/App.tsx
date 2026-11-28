@@ -47,7 +47,10 @@ export default function App({ lang: initialLang }: { lang: Lang }) {
       if ('IntersectionObserver' in window) {
         const els = Array.from(root.querySelectorAll<HTMLElement>('.rv'));
         // Content already on screen stays visible (no flash); only below-the-fold blocks animate in.
-        els.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in'); });
+        // Read every position first, then write — interleaving would force one full-page reflow per element.
+        const vh = window.innerHeight;
+        const tops = els.map((el) => el.getBoundingClientRect().top);
+        els.forEach((el, i) => { if (tops[i] < vh) el.classList.add('in'); });
         const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }),
           { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
         els.forEach((el) => { if (!el.classList.contains('in')) obs.observe(el); });
