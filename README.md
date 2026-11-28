@@ -17,7 +17,8 @@
   <img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-2A524A?style=flat-square&logo=typescript&logoColor=white">
   <img alt="Bilingual" src="https://img.shields.io/badge/i18n-EN%20%7C%20DE-C44528?style=flat-square">
   <img alt="GDPR" src="https://img.shields.io/badge/GDPR%20%2F%20DSGVO-ready-C44528?style=flat-square">
-  <img alt="JS budget" src="https://img.shields.io/badge/JS-~44%20KB%20gzip-A6967D?style=flat-square">
+  <img alt="Lighthouse mobile" src="https://img.shields.io/badge/Lighthouse%20mobile-95–100-2A524A?style=flat-square&logo=lighthouse&logoColor=white">
+  <img alt="Lighthouse desktop" src="https://img.shields.io/badge/Lighthouse%20desktop-100-2A524A?style=flat-square&logo=lighthouse&logoColor=white">
   <img alt="Tests" src="https://img.shields.io/badge/tests-7%20passing-2A524A?style=flat-square">
 </p>
 
@@ -46,7 +47,7 @@
 | 💶 | **Live rehab cost & insurance estimator** | Programme type, 1/5/10/15-session packages with tier discounts, add-on diagnostics and Self-pay / PKV (~80 %) / GKV co-pay. Out-of-pocket, per-session rate and duration update instantly in € — and carry into booking. |
 | 🧾 | **3-step booking drawer** | Clinical selection → patient details (validated, GDPR consent) → confirmation with reference `KM-2026-####`, **.ics calendar download** and **WhatsApp** hand-off. Bottom sheet on phones, focus-trapped, `Esc` to close. |
 | 🇪🇺 | **EU compliance built in** | Functional cookie banner (necessary / analytics / preferences, saved to `localStorage`, re-openable), Impressum (§ 5 DDG), DSGVO privacy policy, AGB — all in EN and DE. |
-| 🌍 | **Real bilingual site** | `/` and `/de/` are pre-rendered separately (SEO + `hreflang`); the EN \| DE switch swaps copy instantly without a reload and keeps the URL in sync. Euro formatting follows the locale (`€423` / `423 €`). |
+| 🌍 | **Real bilingual site** | `/` and `/de/` are two fully pre-rendered pages (SEO + `hreflang`), so the EN \| DE switch loads a complete German page instantly from the CDN. Euro, date and decimal formatting follow the locale (`€423` / `423 €`). |
 | 📞 | **Floating quick actions** | Call, WhatsApp (pre-filled message) and Google Maps — offset above the iPhone home indicator. |
 
 <table>
@@ -78,21 +79,28 @@ Surfaces: frosted-glass nav and floating cards (with opaque fallbacks), liquid-f
 | Choice | Reason |
 |---|---|
 | **Astro 7** (static output) | Every page is pre-rendered HTML → content and hero paint before any JavaScript runs. |
-| **Preact 11 island** | The interactive clinic app hydrates with a ~4 KB runtime instead of ~45 KB for React. |
+| **Preact 11 islands** | Header, hero and overlays hydrate on load; each section below the fold hydrates only when scrolled near (`client:visible`). A ~4 KB runtime instead of ~45 KB for React; sections talk through a tiny DOM-event bus. |
 | **TypeScript strict** | Typed white-label config; `astro check` + `tsc` run on every build. |
 | **Hand-written CSS tokens** | Zero framework bloat; the stylesheet is inlined so first paint never waits for CSS. |
 | **Self-hosted variable fonts** | No Google Fonts request — faster, and avoids the German GDPR issue with hot-linked Google Fonts. |
 
-## ⚡ Performance budget
+## ⚡ Performance — measured on the live site
 
-| Asset | Size (gzip) | Notes |
+Lighthouse 13 against `kinetik-med-demo.vercel.app` (mobile = simulated mid-range phone on slow 4G):
+
+| | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 📱 **Mobile** | **95–100** | **100** | **100** | **100** | 1.1–1.7 s | **0** | 60–210 ms |
+| 🖥️ **Desktop** | **100** | **100** | **100** | **100** | 0.7 s | **0** | 0 ms |
+
+| First load | Size (transfer) | Notes |
 |---|---|---|
-| HTML per page (CSS inlined) | ~28 KB | Fully pre-rendered, no render-blocking requests |
-| JavaScript total | ~44 KB | Preact runtime + one island, loaded as a module |
-| Hero image | 40–136 KB | Unsplash WebP, `srcset` 480/720/960 w, `fetchpriority="high"`, preloaded |
-| Fonts | 2 preloaded `woff2` | `font-display: swap` + metric-matched fallbacks |
+| HTML (CSS inlined) | 30 KB | Fully pre-rendered, zero render-blocking requests |
+| JavaScript | 38 KB | Runtime + header, hero and overlay islands; each section adds 1–2 KB when scrolled near |
+| Hero image | 74 KB | Unsplash WebP, `srcset` 480/720/960 w, `fetchpriority="high"`, preloaded |
+| Fonts | 4 preloaded `woff2` | Self-hosted, `font-display: swap`, metric-matched fallbacks |
 
-**Zero layout shift by design:** every image has `width`/`height` + `aspect-ratio`; date-dependent content (rolling days, live slots) renders size-matched skeletons until hydration, so the static HTML never mismatches. Targets: Lighthouse **90+** mobile & desktop, LCP < 1.8 s, INP < 100 ms, CLS 0.00.
+**How it got there:** reads and writes to layout are batched, off-screen sections use `content-visibility: auto`, the LCP hero never animates, every above-the-fold font is preloaded so text reflows once, and decorative pulses are finite. **Zero layout shift by design:** every image has `width`/`height` + `aspect-ratio`, and date-dependent content (rolling days, live slots) renders size-matched skeletons until hydration.
 
 ## 🗂️ Project structure
 
@@ -107,9 +115,11 @@ src/
 │   └── content.ts        ← protocols, bios, stories, FAQ, Impressum / Privacy / AGB
 ├── lib/clinic.ts         ← pure logic: rolling days, slots, pricing, validation, .ics
 ├── components/
-│   ├── App.tsx           ← the island: state, booking, consent, language
-│   ├── sections/         ← Header, Hero, BodyMap, Schedule, Comparer, Estimator, Method, Team, Stories, Footer
-│   └── overlays/         ← BookingDrawer, LegalModal, CookieBanner, QuickBar
+│   ├── Page.astro        ← page composition: which island hydrates when + scroll reveals
+│   ├── sections/         ← one island each: Header, Hero, BodyMap, Schedule, Comparer, Estimator, Method, Team, Stories, Footer
+│   ├── Overlays.tsx      ← island for BookingDrawer, LegalModal, CookieBanner, QuickBar (overlays/)
+│   ├── bus.ts            ← cross-island events (book, legal, cookies) + shared live clock & booked slots
+│   └── ui.ts             ← locale formatting, magnetic/tilt effects, accessible dialog focus trap
 ├── layouts/Base.astro    ← <head>: SEO, hreflang, JSON-LD MedicalClinic, preloads
 ├── pages/index.astro     ← English  (/)
 ├── pages/de/index.astro  ← German   (/de/)
@@ -169,6 +179,7 @@ Import the repository at [vercel.com/new](https://vercel.com/new) — Astro is d
 - [x] **Assets** — WebP < 200 KB, `srcset`, skeletons, explicit dimensions
 - [x] **Cross-device** — checked at 375 px and 1440 px with no horizontal overflow; `100dvh` + safe-area insets; content capped at 1440 px
 - [x] **EU compliance** — cookie banner with settings, Impressum / Privacy / AGB, EN | DE, €, call / WhatsApp / Maps
+- [x] **Performance** — Lighthouse mobile 95–100 / desktop 100, LCP ≤ 1.7 s, CLS 0 (measured on production)
 - [x] **Production build** — `astro check` 0 errors, `tsc` clean, 7/7 tests
 
 ## 📸 Credits
