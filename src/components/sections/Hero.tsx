@@ -14,22 +14,22 @@ export default function Hero({ ui }: { ui: UI }) {
     <section class="hero" aria-labelledby="hero-h">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow rv">{t.hero.eyebrow}</span>
-          <h1 id="hero-h" class="h-display rv" style="--d:1">
+          <span class="eyebrow">{t.hero.eyebrow}</span>
+          <h1 id="hero-h" class="h-display">
             <span class="ln">{t.hero.h1a}</span><span class="ln"><em>{t.hero.h1b}</em></span><span class="ln">{t.hero.h1c}</span>
           </h1>
-          <p class="lead rv" style="--d:2">{t.hero.lead}</p>
-          <div class="hero-cta rv" style="--d:3">
+          <p class="lead">{t.hero.lead}</p>
+          <div class="hero-cta">
             <a href="#map" class="btn btn-ghost"><span>{t.hero.ctaMap}</span><Icon name="body" /></a>
             <button type="button" class="btn btn-liquid" onClick={bookSameDay} {...mag}><span>{t.hero.ctaBook}</span><Icon name="arrow" /></button>
           </div>
-          <div class="hero-stats rv" style="--d:4">
+          <div class="hero-stats">
             <div><b class="tab">{t.hero.n1}</b><span>{t.hero.s1}</span></div>
             <div><b class="tab">48 h</b><span>{t.hero.s2}</span></div>
             <div><b class="tab">97 %</b><span>{t.hero.s3}</span></div>
           </div>
         </div>
-        <div class="hero-art rv" style="--d:2">
+        <div class="hero-art">
           <div class="hero-frame" aria-hidden="true" />
           <figure class="media" style="margin:0">
             <picture>

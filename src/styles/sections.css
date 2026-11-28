@@ -372,3 +372,6 @@ textarea.inp{min-height:92px;resize:vertical}
 .glass-dark .sk{background:rgba(246,244,239,.16)}
 .lmedia{background:#E2DED4;animation:none}
 .lmedia::before{content:"";position:absolute;inset:0;background:#ECE9E1;animation:kmPulse 1.4s ease-in-out 4}
+/* perf: off-screen sections skip style/layout/paint until near the viewport (sizes are remembered after first render) */
+.sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+#team.sec,#faq.sec{contain-intrinsic-size:auto 1700px}

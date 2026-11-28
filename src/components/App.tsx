@@ -45,15 +45,10 @@ export default function App({ lang: initialLang }: { lang: Lang }) {
     if (root) {
       root.classList.add('ready');
       if ('IntersectionObserver' in window) {
-        const els = Array.from(root.querySelectorAll<HTMLElement>('.rv'));
-        // Content already on screen stays visible (no flash); only below-the-fold blocks animate in.
-        // Read every position first, then write — interleaving would force one full-page reflow per element.
-        const vh = window.innerHeight;
-        const tops = els.map((el) => el.getBoundingClientRect().top);
-        els.forEach((el, i) => { if (tops[i] < vh) el.classList.add('in'); });
+        // The hero (above the fold, LCP) never animates, so every .rv starts off-screen: no layout reads needed here.
         const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }),
           { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
-        els.forEach((el) => { if (!el.classList.contains('in')) obs.observe(el); });
+        root.querySelectorAll<HTMLElement>('.rv').forEach((el) => obs.observe(el));
         root.classList.add('io');
         io = obs;
       }
