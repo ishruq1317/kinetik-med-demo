@@ -375,3 +375,8 @@ textarea.inp{min-height:92px;resize:vertical}
 /* perf: off-screen sections skip style/layout/paint until near the viewport (sizes are remembered after first render) */
 .sec{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 #team.sec,#faq.sec{contain-intrinsic-size:auto 1700px}
+/* perf: decorative pulses stop after a few cycles; only the selected hotspot keeps pinging */
+.dot::after{animation-iteration-count:4}
+.hs::before{animation:none;opacity:0}
+.hs.on::before{animation:kmPing 2.8s var(--ease) infinite}
+.slot.sk-slot{animation:none}
