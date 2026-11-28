@@ -45,7 +45,7 @@ export default function Hero({ ui }: { ui: UI }) {
             <p><strong>{t.hero.trust1}</strong> · {t.hero.trust2}</p>
           </div>
           <div class="float-card glass-dark fc-live">
-            <h3>{t.hero.liveTitle}</h3>
+            <p class="fc-title">{t.hero.liveTitle}</p>
             <ul>
               {stats
                 ? stats.next.map(({ sl, th, day }) => (

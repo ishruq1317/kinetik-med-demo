@@ -134,7 +134,7 @@ body{margin:0;background:var(--bg-canvas);color:var(--ink-primary)}
 .fc-trust .stars span{color:var(--accent-kinetic);letter-spacing:2px;font-size:15px}
 .fc-trust p{margin:8px 0 0;font-size:13px;color:var(--ink-secondary);line-height:1.45}
 .fc-trust p strong{color:var(--ink-primary)}
-.fc-live h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.75}
+.fc-live .fc-title{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.75}
 .fc-live ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .fc-live li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
 .fc-live li .mono{font-size:13px}

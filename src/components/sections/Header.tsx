@@ -22,7 +22,7 @@ export default function Header({ ui, navOpen, setNavOpen, setLang }: Props) {
     <>
       <header class="hdr">
         <div class="wrap hdr-in">
-          <a class="brand" href="#top" aria-label="KINETIK MED"><b>KINETIK <i>MED</i></b><small>{t.brandSub}</small></a>
+          <a class="brand" href="#top"><b>KINETIK <i>MED</i></b><small>{t.brandSub}</small></a>
           <nav class="nav" aria-label={t.nav.label}>
             {links.map(([href, label]) => <a href={href}>{label}</a>)}
           </nav>
