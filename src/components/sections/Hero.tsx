@@ -1,5 +1,6 @@
 import type { Lang } from '../../config/types.ts';
 import { heroImage } from '../../config/media.ts';
+import { href } from '../../config/routes.ts';
 import Icon from '../Icon.tsx';
 import { mag, useUI } from '../ui.ts';
 import { liveStats } from './live.ts';
@@ -22,7 +23,7 @@ export default function Hero({ lang }: { lang: Lang }) {
           </h1>
           <p class="lead">{t.hero.lead}</p>
           <div class="hero-cta">
-            <a href="#map" class="btn btn-ghost"><span>{t.hero.ctaMap}</span><Icon name="body" /></a>
+            <a href={href('map', lang)} class="btn btn-ghost"><span>{t.hero.ctaMap}</span><Icon name="body" /></a>
             <button type="button" class="btn btn-liquid" onClick={bookSameDay} {...mag}><span>{t.hero.ctaBook}</span><Icon name="arrow" /></button>
           </div>
           <div class="hero-stats">

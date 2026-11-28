@@ -5,8 +5,11 @@ import { fill, find, isOpen, slotsFor } from '../../lib/clinic.ts';
 import { useUI } from '../ui.ts';
 import { liveStats } from './live.ts';
 
-export default function Schedule({ lang }: { lang: Lang }) {
+export default function Schedule({ lang, page = false }: { lang: Lang; page?: boolean }) {
   const ui = useUI(lang);
+  // On its own page the section sits above the fold: its heading is the page <h1> and nothing waits for a scroll reveal.
+  const rv = page ? '' : 'rv';
+  const H = page ? 'h1' : 'h2';
   const { t, L, live } = ui;
   const [modF, setModF] = useState('all');
   const [thF, setThF] = useState('all');
@@ -21,8 +24,8 @@ export default function Schedule({ lang }: { lang: Lang }) {
   return (
     <section id="schedule" class="sec" aria-labelledby="sch-h" style="border-top:1px solid rgba(24,28,27,.08)">
       <div class="wrap">
-        <div class="sec-head rv">
-          <div><span class="eyebrow">{t.sch.eyebrow}</span><h2 id="sch-h" class="h-sec">{t.sch.h1} <em>{t.sch.h2}</em></h2></div>
+        <div class={`sec-head ${rv}`}>
+          <div><span class="eyebrow">{t.sch.eyebrow}</span><H id="sch-h" class="h-sec">{t.sch.h1} <em>{t.sch.h2}</em></H></div>
           <div>
             <p class="lead">{t.sch.lead}</p>
             <p class="pill pill-live" style="margin:18px 0 0"><span class="dot" />
@@ -30,7 +33,7 @@ export default function Schedule({ lang }: { lang: Lang }) {
             </p>
           </div>
         </div>
-        <div class="sch-ctrl rv">
+        <div class={`sch-ctrl ${rv}`}>
           <div class="ctrl-g"><span>{t.sch.modality}</span>
             <div class="neu" role="group" aria-label={t.sch.modality}>{tabs([{ id: 'all', label: t.sch.all }, ...CFG.modalities.map((m) => ({ id: m.id, label: L(m.name) }))], modF, setModF)}</div>
           </div>
@@ -49,7 +52,7 @@ export default function Schedule({ lang }: { lang: Lang }) {
             </div>
           </div>
         </div>
-        <div class="sch-box rv" style="--d:1">
+        <div class={`sch-box ${rv}`} style="--d:1">
           <div class="sch-grid" style={`--cols:${Math.max(1, ths.length)}`}>
             {ths.map((th) => (
               <div>

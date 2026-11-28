@@ -5,8 +5,11 @@ import { estimate, fill, find } from '../../lib/clinic.ts';
 import Icon from '../Icon.tsx';
 import { mag, useUI } from '../ui.ts';
 
-export default function Estimator({ lang }: { lang: Lang }) {
+export default function Estimator({ lang, page = false }: { lang: Lang; page?: boolean }) {
   const ui = useUI(lang);
+  // On its own page the section sits above the fold: its heading is the page <h1> and nothing waits for a scroll reveal.
+  const rv = page ? '' : 'rv';
+  const H = page ? 'h1' : 'h2';
   const { t, L } = ui;
   const [prog, setProg] = useState('acute');
   const [pkgIdx, setPkgIdx] = useState(1);
@@ -20,12 +23,12 @@ export default function Estimator({ lang }: { lang: Lang }) {
   return (
     <section id="costs" class="sec" aria-labelledby="est-h">
       <div class="wrap">
-        <div class="sec-head rv">
-          <div><span class="eyebrow">{t.est.eyebrow}</span><h2 id="est-h" class="h-sec">{t.est.h1} <em>{t.est.h2}</em></h2></div>
+        <div class={`sec-head ${rv}`}>
+          <div><span class="eyebrow">{t.est.eyebrow}</span><H id="est-h" class="h-sec">{t.est.h1} <em>{t.est.h2}</em></H></div>
           <p class="lead">{t.est.lead}</p>
         </div>
         <div class="est">
-          <div class="est-in rv">
+          <div class={`est-in ${rv}`}>
             <div>
               <p class="flabel"><span>{t.est.program}</span></p>
               <div class="neu grid2" role="group" aria-label={t.est.program}>
@@ -73,7 +76,7 @@ export default function Estimator({ lang }: { lang: Lang }) {
               <p class="ins-note">{insNote}</p>
             </div>
           </div>
-          <aside class="est-out rv" style="--d:1" aria-live="polite">
+          <aside class={`est-out ${rv}`} style="--d:1" aria-live="polite">
             <span class="lbl">{t.est.oopLabel}</span>
             <div class="oop">{ui.money(e.oop)}</div>
             <div class="oop-sub tab">{fill(t.est.per, { v: ui.money2(e.per), n: e.n })}</div>

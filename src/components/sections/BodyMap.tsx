@@ -21,8 +21,11 @@ function Figure({ on, back }: { on: boolean; back?: boolean }) {
   );
 }
 
-export default function BodyMap({ lang }: { lang: Lang }) {
+export default function BodyMap({ lang, page = false }: { lang: Lang; page?: boolean }) {
   const ui = useUI(lang);
+  // On its own page the section sits above the fold: its heading is the page <h1> and nothing waits for a scroll reveal.
+  const rv = page ? '' : 'rv';
+  const H = page ? 'h1' : 'h2';
   const { t, L } = ui;
   const [view, setView] = useState<'front' | 'back'>('front');
   const [zoneId, setZoneId] = useState('knee');
@@ -35,12 +38,12 @@ export default function BodyMap({ lang }: { lang: Lang }) {
   return (
     <section id="map" class="sec" aria-labelledby="map-h" style="padding-top:0">
       <div class="wrap">
-        <div class="sec-head rv">
-          <div><span class="eyebrow">{t.map.eyebrow}</span><h2 id="map-h" class="h-sec">{t.map.h1} <em>{t.map.h2}</em></h2></div>
+        <div class={`sec-head ${rv}`}>
+          <div><span class="eyebrow">{t.map.eyebrow}</span><H id="map-h" class="h-sec">{t.map.h1} <em>{t.map.h2}</em></H></div>
           <p class="lead">{t.map.lead}</p>
         </div>
         <div class="bm-grid">
-          <div class="bm-card rv">
+          <div class={`bm-card ${rv}`}>
             <div class="neu" role="group" aria-label={t.map.viewLabel}>
               <button type="button" class={`neu-opt${front ? ' on' : ''}`} aria-pressed={front} onClick={() => setView('front')}><span class="neu-k" />{t.map.front}</button>
               <button type="button" class={`neu-opt${!front ? ' on' : ''}`} aria-pressed={!front} onClick={() => setView('back')}><span class="neu-k" />{t.map.back}</button>
@@ -65,7 +68,7 @@ export default function BodyMap({ lang }: { lang: Lang }) {
               ))}
             </div>
           </div>
-          <div class="bm-detail rv" style="--d:1" aria-live="polite">
+          <div class={`bm-detail ${rv}`} style="--d:1" aria-live="polite">
             <div class={`bm-body ${swap % 2 ? 'zb' : 'za'}`}>
               <div><span class="lbl">{L(z.region)}</span><h3>{L(z.name)}</h3><p class="sub">{L(z.sub)}</p></div>
               <div class="bm-cols">

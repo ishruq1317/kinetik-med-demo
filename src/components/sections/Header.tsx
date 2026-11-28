@@ -1,17 +1,20 @@
+import { useState } from 'preact/hooks';
+import { FEATURE_PAGES, href, type PageKey } from '../../config/routes.ts';
 import type { Lang } from '../../config/types.ts';
 import { fill } from '../../lib/clinic.ts';
 import Icon from '../Icon.tsx';
-import { useState } from 'preact/hooks';
 import { mag, useUI } from '../ui.ts';
 import { liveStats } from './live.ts';
 
-export default function Header({ lang }: { lang: Lang }) {
+const NAV_LABEL = { map: 'map', schedule: 'schedule', recovery: 'recovery', costs: 'costs', team: 'team', stories: 'faq' } as const;
+
+export default function Header({ lang, current }: { lang: Lang; current: PageKey }) {
   const ui = useUI(lang);
   const { t } = ui;
   const [navOpen, setNavOpen] = useState(false);
   const stats = liveStats(ui);
   const slotsText = stats ? (stats.todayPhysio > 0 ? fill(t.slotsOpen, { n: stats.todayPhysio }) : t.slotsNone) : '';
-  const links: [string, string][] = [['#map', t.nav.map], ['#schedule', t.nav.schedule], ['#recovery', t.nav.recovery], ['#costs', t.nav.costs], ['#team', t.nav.team], ['#faq', t.nav.faq]];
+  const links = FEATURE_PAGES.map((p) => ({ key: p.key, href: p.path[lang], label: t.nav[NAV_LABEL[p.key as keyof typeof NAV_LABEL]] }));
   const livePill = (extra: string) => (
     <span class={`pill pill-live ${extra}`}>
       <span class="dot" />
@@ -19,19 +22,18 @@ export default function Header({ lang }: { lang: Lang }) {
     </span>
   );
   const close = () => setNavOpen(false);
+  const navLinks = links.map((l) => <a href={l.href} class={l.key === current ? 'on' : undefined} aria-current={l.key === current ? 'page' : undefined}>{l.label}</a>);
   return (
     <>
       <header class="hdr">
         <div class="wrap hdr-in">
-          <a class="brand" href="#top"><b>KINETIK <i>MED</i></b><small>{t.brandSub}</small></a>
-          <nav class="nav" aria-label={t.nav.label}>
-            {links.map(([href, label]) => <a href={href}>{label}</a>)}
-          </nav>
+          <a class="brand" href={href('home', lang)}><b>KINETIK <i>MED</i></b><small>{t.brandSub}</small></a>
+          <nav class="nav" aria-label={t.nav.label}>{navLinks}</nav>
           {livePill('hdr-live')}
           <div class="lang" role="group" aria-label="Language / Sprache">
-            {/* Each language is its own pre-rendered page (fast + SEO), so switching is a plain link. */}
-            <a href="/" class={lang === 'en' ? 'on' : ''} aria-current={lang === 'en' ? 'page' : undefined} lang="en" hreflang="en">EN</a>
-            <a href="/de/" class={lang === 'de' ? 'on' : ''} aria-current={lang === 'de' ? 'page' : undefined} lang="de" hreflang="de">DE</a>
+            {/* Each language is its own pre-rendered page, so switching goes to the same page in the other language. */}
+            <a href={href(current, 'en')} class={lang === 'en' ? 'on' : ''} aria-current={lang === 'en' ? 'true' : undefined} lang="en" hreflang="en">EN</a>
+            <a href={href(current, 'de')} class={lang === 'de' ? 'on' : ''} aria-current={lang === 'de' ? 'true' : undefined} lang="de" hreflang="de">DE</a>
           </div>
           <button type="button" class="btn btn-liquid btn-sm hdr-book" onClick={() => ui.openBooking({})} {...mag}><span>{t.nav.book}</span></button>
           <button type="button" class="burger" aria-controls="mnav" aria-expanded={navOpen} aria-label={t.nav.menu} onClick={() => setNavOpen(!navOpen)}>
@@ -40,9 +42,9 @@ export default function Header({ lang }: { lang: Lang }) {
         </div>
       </header>
       <nav id="mnav" class={`mnav${navOpen ? ' open' : ''}`} aria-label={t.nav.label} onKeyDown={(e) => { if (e.key === 'Escape') close(); }}>
-        {links.map(([href, label]) => <a href={href} onClick={close}>{label}</a>)}
+        {navLinks}
         {livePill('')}
-        <a href="#schedule" class="btn btn-liquid" onClick={(e) => { e.preventDefault(); close(); ui.openBooking({}); }}><span>{t.nav.book}</span></a>
+        <button type="button" class="btn btn-liquid" onClick={() => { close(); ui.openBooking({}); }}><span>{t.nav.book}</span></button>
       </nav>
     </>
   );

@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://kinetik-med-demo.vercel.app"><b>🔗 Live demo (EN)</b></a> ·
   <a href="https://kinetik-med-demo.vercel.app/de/"><b>Deutsch</b></a> ·
+  <a href="#️-pages"><b>All pages</b></a> ·
   <a href="#-rebrand-for-a-new-clinic-in-2-minutes"><b>Rebrand in 2 minutes</b></a> ·
   <a href="#-deploy"><b>Deploy</b></a>
 </p>
@@ -19,12 +20,28 @@
   <img alt="GDPR" src="https://img.shields.io/badge/GDPR%20%2F%20DSGVO-ready-C44528?style=flat-square">
   <img alt="Lighthouse mobile" src="https://img.shields.io/badge/Lighthouse%20mobile-95–100-2A524A?style=flat-square&logo=lighthouse&logoColor=white">
   <img alt="Lighthouse desktop" src="https://img.shields.io/badge/Lighthouse%20desktop-100-2A524A?style=flat-square&logo=lighthouse&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-7%20passing-2A524A?style=flat-square">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-9%20passing-2A524A?style=flat-square">
 </p>
 
 ---
 
 **KINETIK MED** is a fictional sports-physiotherapy clinic in Munich — *Zentrum für Sportphysiotherapie & Biomechanik*. It is the first of a series of white-label demos used to show European SME owners (physio, sports-medicine and rehab clinics) what a modern, fast, legally compliant website feels like. Every button works, every number updates live, and the whole brand can be swapped from **one config file**.
+
+It is a real multi-page site: a home page plus one dedicated page per feature, each in English and German (14 pre-rendered pages), with breadcrumbs, a "next page" path through the clinic and localized URLs.
+
+## 🗺️ Pages
+
+| Page | English | Deutsch |
+|---|---|---|
+| Home — hero, feature index, clinical method | [`/`](https://kinetik-med-demo.vercel.app/) | [`/de/`](https://kinetik-med-demo.vercel.app/de/) |
+| Injury Map | [`/injury-map/`](https://kinetik-med-demo.vercel.app/injury-map/) | [`/de/verletzungskarte/`](https://kinetik-med-demo.vercel.app/de/verletzungskarte/) |
+| Live Schedule | [`/schedule/`](https://kinetik-med-demo.vercel.app/schedule/) | [`/de/termine/`](https://kinetik-med-demo.vercel.app/de/termine/) |
+| Recovery (week 1 vs 8) | [`/recovery/`](https://kinetik-med-demo.vercel.app/recovery/) | [`/de/verlauf/`](https://kinetik-med-demo.vercel.app/de/verlauf/) |
+| Costs & insurance | [`/costs/`](https://kinetik-med-demo.vercel.app/costs/) | [`/de/kosten/`](https://kinetik-med-demo.vercel.app/de/kosten/) |
+| Specialists & lab | [`/specialists/`](https://kinetik-med-demo.vercel.app/specialists/) | [`/de/spezialisten/`](https://kinetik-med-demo.vercel.app/de/spezialisten/) |
+| Stories & FAQ | [`/stories/`](https://kinetik-med-demo.vercel.app/stories/) | [`/de/erfahrungen/`](https://kinetik-med-demo.vercel.app/de/erfahrungen/) |
+
+Booking, cookie settings and the legal pages work from every page. The EN | DE switch always lands on the same page in the other language.
 
 <table>
   <tr>
@@ -47,7 +64,7 @@
 | 💶 | **Live rehab cost & insurance estimator** | Programme type, 1/5/10/15-session packages with tier discounts, add-on diagnostics and Self-pay / PKV (~80 %) / GKV co-pay. Out-of-pocket, per-session rate and duration update instantly in € — and carry into booking. |
 | 🧾 | **3-step booking drawer** | Clinical selection → patient details (validated, GDPR consent) → confirmation with reference `KM-2026-####`, **.ics calendar download** and **WhatsApp** hand-off. Bottom sheet on phones, focus-trapped, `Esc` to close. |
 | 🇪🇺 | **EU compliance built in** | Functional cookie banner (necessary / analytics / preferences, saved to `localStorage`, re-openable), Impressum (§ 5 DDG), DSGVO privacy policy, AGB — all in EN and DE. |
-| 🌍 | **Real bilingual site** | `/` and `/de/` are two fully pre-rendered pages (SEO + `hreflang`), so the EN \| DE switch loads a complete German page instantly from the CDN. Euro, date and decimal formatting follow the locale (`€423` / `423 €`). |
+| 🌍 | **Real bilingual site** | Every page exists twice, pre-rendered, with localized URLs (`/costs/` ↔ `/de/kosten/`) and `hreflang` pairs; the EN \| DE switch lands on the same page in the other language. Euro, date and decimal formatting follow the locale (`€423` / `423 €`). |
 | 📞 | **Floating quick actions** | Call, WhatsApp (pre-filled message) and Google Maps — offset above the iPhone home indicator. |
 
 <table>
@@ -109,22 +126,24 @@ src/
 ├── config/
 │   ├── siteConfig.ts     ← THE white-label file: clinic, therapists, zones, prices, hours, credit
 │   ├── media.ts          ← hero & lab photos (responsive WebP URLs)
+│   ├── routes.ts         ← site map: every page + its EN / DE URL (nav order)
 │   └── types.ts          ← typed config schema
 ├── i18n/
 │   ├── copy.ts           ← every UI string, EN + DE
-│   └── content.ts        ← protocols, bios, stories, FAQ, Impressum / Privacy / AGB
+│   ├── content.ts        ← protocols, bios, stories, FAQ, Impressum / Privacy / AGB
+│   └── pages.ts          ← per-page SEO titles & descriptions, home feature-index copy
 ├── lib/clinic.ts         ← pure logic: rolling days, slots, pricing, validation, .ics
 ├── components/
-│   ├── Page.astro        ← page composition: which island hydrates when + scroll reveals
+│   ├── Page.astro        ← page shell: header, page body, breadcrumb, next-page band, footer, overlays
+│   ├── FeatureIndex.astro← home-page grid linking every feature page (static, zero JS)
 │   ├── sections/         ← one island each: Header, Hero, BodyMap, Schedule, Comparer, Estimator, Method, Team, Stories, Footer
 │   ├── Overlays.tsx      ← island for BookingDrawer, LegalModal, CookieBanner, QuickBar (overlays/)
 │   ├── bus.ts            ← cross-island events (book, legal, cookies) + shared live clock & booked slots
 │   └── ui.ts             ← locale formatting, magnetic/tilt effects, accessible dialog focus trap
 ├── layouts/Base.astro    ← <head>: SEO, hreflang, JSON-LD MedicalClinic, preloads
-├── pages/index.astro     ← English  (/)
-├── pages/de/index.astro  ← German   (/de/)
+├── pages/[...slug].astro ← generates all 14 pages (7 × EN/DE) from routes.ts
 └── styles/               ← design tokens + components (kinetik.css, sections.css)
-tests/clinic.test.ts      ← pricing, GKV/PKV, slots, validation, .ics
+tests/                    ← pricing, GKV/PKV, slots, validation, .ics, route table
 ```
 
 ## 🚀 Quick start
@@ -132,7 +151,7 @@ tests/clinic.test.ts      ← pricing, GKV/PKV, slots, validation, .ics
 ```bash
 npm install
 npm run dev        # http://localhost:4321
-npm test           # 7 unit tests (Node's built-in runner)
+npm test           # 9 unit tests (Node's built-in runner)
 npm run build      # astro check (types) + static build → dist/
 npm run preview    # serve the production build
 ```
@@ -141,11 +160,12 @@ Requires Node 22.12+.
 
 ## 🎯 Rebrand for a new clinic in 2 minutes
 
-1. **`src/config/siteConfig.ts`** — clinic name, address, phone, WhatsApp number, map coordinates, therapists, opening hours, zones, prices, insurance rules. Set `credit.show` to `false` to hide the *"Demo crafted by Ashik"* footer line.
+1. **`src/config/siteConfig.ts`** — clinic name, address, phone, WhatsApp number, map coordinates, therapists, opening hours, zones, prices, insurance rules. Set `credit.show` to `false` to hide the *"Demo crafted by Hasin Ishruq"* footer line (or change `credit.name` / `credit.url`).
 2. **`src/config/media.ts`** — swap the two Unsplash photo ids (or point to the clinic's own WebP files in `/public`).
-3. **`src/i18n/copy.ts` / `content.ts`** — adjust headline, bios, FAQ and the Impressum / privacy details (both languages live side by side).
-4. **`src/styles/kinetik.css`** — change the accent tokens in `:root` if the clinic has its own colours.
-5. **`astro.config.mjs`** — set `site` to the new domain (used for canonical, `hreflang` and Open Graph URLs).
+3. **`src/config/routes.ts`** — rename page URLs or reorder the navigation; pages, nav, footer, breadcrumbs and `hreflang` all follow.
+4. **`src/i18n/copy.ts` / `content.ts`** — adjust headline, bios, FAQ and the Impressum / privacy details (both languages live side by side).
+5. **`src/styles/kinetik.css`** — change the accent tokens in `:root` if the clinic has its own colours.
+6. **`astro.config.mjs`** — set `site` to the new domain (used for canonical, `hreflang` and Open Graph URLs).
 
 ## 🌐 Deploy
 
@@ -180,10 +200,10 @@ Import the repository at [vercel.com/new](https://vercel.com/new) — Astro is d
 - [x] **Cross-device** — checked at 375 px and 1440 px with no horizontal overflow; `100dvh` + safe-area insets; content capped at 1440 px
 - [x] **EU compliance** — cookie banner with settings, Impressum / Privacy / AGB, EN | DE, €, call / WhatsApp / Maps
 - [x] **Performance** — Lighthouse mobile 95–100 / desktop 100, LCP ≤ 1.7 s, CLS 0 (measured on production)
-- [x] **Production build** — `astro check` 0 errors, `tsc` clean, 7/7 tests
+- [x] **Production build** — `astro check` 0 errors, `tsc` clean, 9/9 tests, 14 pages generated
 
 ## 📸 Credits
 
 Photos via [Unsplash](https://unsplash.com): yury kirillov (hero) and Jonathan Borba (rehab lab). KINETIK MED, its staff, reviews and registration numbers are fictional.
 
-<p align="center"><sub>Designed & engineered by <b>Ashik</b> — available for clinic and SME websites across Europe.</sub></p>
+<p align="center"><sub>Designed & engineered by <a href="https://portfolio-five-tau-p53ypcknoe.vercel.app/"><b>Hasin Ishruq</b></a> (<a href="https://github.com/ishruq1317">@ishruq1317</a>) — available for clinic and SME websites across Europe.</sub></p>

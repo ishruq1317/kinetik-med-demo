@@ -4,20 +4,23 @@ import { CONTENT } from '../../i18n/content.ts';
 import Icon from '../Icon.tsx';
 import { useUI } from '../ui.ts';
 
-export default function Stories({ lang }: { lang: Lang }) {
+export default function Stories({ lang, page = false }: { lang: Lang; page?: boolean }) {
   const ui = useUI(lang);
+  // On its own page the section sits above the fold: its heading is the page <h1> and nothing waits for a scroll reveal.
+  const rv = page ? '' : 'rv';
+  const H = page ? 'h1' : 'h2';
   const { t, L } = ui;
   const [open, setOpen] = useState(0);
   return (
     <section id="faq" class="sec" aria-labelledby="st-h">
       <div class="wrap">
-        <div class="sec-head rv">
-          <div><span class="eyebrow">{t.stories.eyebrow}</span><h2 id="st-h" class="h-sec">{t.stories.h1} <em>{t.stories.h2}</em></h2></div>
+        <div class={`sec-head ${rv}`}>
+          <div><span class="eyebrow">{t.stories.eyebrow}</span><H id="st-h" class="h-sec">{t.stories.h1} <em>{t.stories.h2}</em></H></div>
           <p class="lead">{t.stories.lead}</p>
         </div>
         <div class="stories">
           {CONTENT.stories.map((s, i) => (
-            <figure class={`story rv st-${i % 3}`}>
+            <figure class={`story ${rv} st-${i % 3}`}>
               <blockquote>“{L(s.quote)}”</blockquote>
               <figcaption>
                 <span class="av av-sm" aria-hidden="true">{s.ini}</span>
@@ -28,13 +31,13 @@ export default function Stories({ lang }: { lang: Lang }) {
           ))}
         </div>
         <div class="faq-grid">
-          <div class="rv">
+          <div class={rv}>
             <span class="eyebrow">{t.faq.eyebrow}</span>
             <h2 class="h-sec">{t.faq.h1} <em>{t.faq.h2}</em></h2>
             <p class="lead">{t.faq.lead}</p>
             <button type="button" class="btn btn-clinical" style="margin-top:28px" onClick={() => ui.openBooking({})}><span>{t.faq.cta}</span></button>
           </div>
-          <div class="acc faq rv" style="--d:1">
+          <div class={`acc faq ${rv}`} style="--d:1">
             {CONTENT.faqs.map((q, i) => (
               <div class={`acc-i${open === i ? ' open' : ''}`}>
                 <h3 style="margin:0">

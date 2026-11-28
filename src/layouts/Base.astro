@@ -14,8 +14,8 @@ import { siteConfig } from '../config/siteConfig.ts';
 import { heroImage } from '../config/media.ts';
 import type { Lang } from '../config/types.ts';
 
-interface Props { lang: Lang; title: string; description: string; path: string }
-const { lang, title, description, path } = Astro.props;
+interface Props { lang: Lang; title: string; description: string; path: string; alternates: { en: string; de: string }; home?: boolean }
+const { lang, title, description, path, alternates, home = false } = Astro.props;
 const site = (Astro.site?.toString() ?? '').replace(/\/$/, '');
 const c = siteConfig.clinic;
 const jsonLd = {
@@ -43,9 +43,9 @@ const jsonLd = {
     <meta name="theme-color" content="#F6F4EF" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={site + path} />
-    <link rel="alternate" hreflang="en" href={site + '/'} />
-    <link rel="alternate" hreflang="de" href={site + '/de/'} />
-    <link rel="alternate" hreflang="x-default" href={site + '/'} />
+    <link rel="alternate" hreflang="en" href={site + alternates.en} />
+    <link rel="alternate" hreflang="de" href={site + alternates.de} />
+    <link rel="alternate" hreflang="x-default" href={site + alternates.en} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -58,7 +58,8 @@ const jsonLd = {
     <link rel="preload" href={frauncesItalicUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={monoUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
-    <link rel="preload" as="image" imagesrcset={heroImage.srcset} imagesizes={heroImage.sizes} fetchpriority="high" />
+    {/* Only the home page shows the hero photo, so only it preloads it. */}
+    {home && <link rel="preload" as="image" imagesrcset={heroImage.srcset} imagesizes={heroImage.sizes} fetchpriority="high" />}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>

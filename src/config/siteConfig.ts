@@ -7,7 +7,7 @@ import type { SiteConfig } from './types.ts';
 export const siteConfig: SiteConfig = {
   clinic: { name: 'KINETIK MED', legalName: 'KINETIK MED GmbH', street: 'Leopoldstraße 42', zip: '80802', city: 'München',
     phone: '+498912345678', phoneDisp: '+49 89 1234 5678', wa: '498912345678', email: 'praxis@kinetik-med.de', lat: 48.1589, lng: 11.5853 },
-  credit: { show: true, name: 'Ashik' },
+  credit: { show: true, name: 'Hasin Ishruq', url: 'https://portfolio-five-tau-p53ypcknoe.vercel.app/' },
   currency: 'EUR',
   therapists: [
     { id: 'weber', name: 'Dr. Lukas Weber', ini: 'LW', mods: ['physio', 'shock', 'postop'], pcls: 'p-ink', langs: 'DE · EN',

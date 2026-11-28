@@ -1,7 +1,10 @@
 ---
-// One static page per language. Above-the-fold islands hydrate on load; everything below hydrates only when scrolled near,
-// so first load ships and runs very little JavaScript (Lighthouse never scrolls, so neither does its JS budget).
+// Every page = header + one page body + footer + overlays. Above-the-fold islands hydrate on load; the rest only when
+// scrolled near, so first load ships and runs very little JavaScript.
+import { href, nextPage, type PageKey } from '../config/routes.ts';
 import type { Lang } from '../config/types.ts';
+import { T } from '../i18n/copy.ts';
+import { CHROME, PAGE_COPY } from '../i18n/pages.ts';
 import Header from './sections/Header.tsx';
 import Hero from './sections/Hero.tsx';
 import BodyMap from './sections/BodyMap.tsx';
@@ -13,29 +16,49 @@ import Team from './sections/Team.tsx';
 import Stories from './sections/Stories.tsx';
 import Footer from './sections/Footer.tsx';
 import Overlays from './Overlays.tsx';
+import FeatureIndex from './FeatureIndex.astro';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; page: PageKey }
+const { lang, page } = Astro.props;
+const t = T[lang], chrome = CHROME[lang];
+const LABEL: Record<PageKey, string> = { home: chrome.home, map: t.nav.map, schedule: t.nav.schedule, recovery: t.nav.recovery, costs: t.nav.costs, team: t.nav.team, stories: t.nav.faq };
+const next = page === 'home' ? 'map' : nextPage(page);
 const near = { rootMargin: '400px' };
 ---
 <div class="km" id="top">
-  <Header client:load lang={lang} />
-  <main>
-    <Hero client:load lang={lang} />
-    <BodyMap client:visible={near} lang={lang} />
-    <Schedule client:visible={near} lang={lang} />
-    <Comparer client:visible={near} lang={lang} />
-    <Estimator client:visible={near} lang={lang} />
-    <Method client:visible={near} lang={lang} />
-    <Team client:visible={near} lang={lang} />
-    <Stories client:visible={near} lang={lang} />
+  <Header client:load lang={lang} current={page} />
+  <main class={page === 'home' ? undefined : 'page-main'}>
+    {page === 'home' ? (
+      <>
+        <Hero client:load lang={lang} />
+        <FeatureIndex lang={lang} />
+        <Method client:visible={near} lang={lang} />
+      </>
+    ) : (
+      <nav class="crumbs wrap" aria-label={chrome.breadcrumb}>
+        <a href={href('home', lang)}>{chrome.home}</a><span aria-hidden="true">/</span><span aria-current="page">{LABEL[page]}</span>
+      </nav>
+    )}
+    {page === 'map' && <BodyMap client:load lang={lang} page />}
+    {page === 'schedule' && <Schedule client:load lang={lang} page />}
+    {page === 'recovery' && <Comparer client:load lang={lang} page />}
+    {page === 'costs' && <Estimator client:load lang={lang} page />}
+    {page === 'team' && <Team client:load lang={lang} page />}
+    {page === 'stories' && <Stories client:load lang={lang} page />}
+    <aside class="next wrap" aria-label={chrome.next}>
+      <a class="next-link" href={href(next, lang)}>
+        <span class="eyebrow">{page === 'home' ? chrome.startLabel : chrome.next}</span>
+        <span class="next-t">{LABEL[next]}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+        <span class="next-b">{PAGE_COPY[next].blurb?.[lang]}</span>
+      </a>
+    </aside>
   </main>
   <Footer client:visible={near} lang={lang} />
   <Overlays client:idle lang={lang} />
 </div>
 
 <script>
-  // Scroll reveals in plain JS (no island needed). The hero never animates, so all .rv blocks start off-screen.
+  // Scroll reveals in plain JS (no island needed). Hero and each page's main section never animate, so every .rv starts off-screen.
   const root = document.documentElement;
   root.classList.add('ready');
   if ('IntersectionObserver' in window) {
