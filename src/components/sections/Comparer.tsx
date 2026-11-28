@@ -7,8 +7,11 @@ import { useUI } from '../ui.ts';
 const GRID = 'M0 75H800M0 150H800M0 225H800M0 300H800M0 375H800M100 0V450M200 0V450M300 0V450M500 0V450M600 0V450M700 0V450';
 
 /** Week-1 vs week-8 posture diagrams. Custom pointer drag (no re-render per frame) + an accessible range input for keyboards. */
-export default function Comparer({ lang }: { lang: Lang }) {
+export default function Comparer({ lang, page = false }: { lang: Lang; page?: boolean }) {
   const ui = useUI(lang);
+  // On its own page the section sits above the fold: its heading is the page <h1> and nothing waits for a scroll reveal.
+  const rv = page ? '' : 'rv';
+  const H = page ? 'h1' : 'h2';
   const { t } = ui;
   const [pos, setPos] = useState(50);
   const box = useRef<HTMLDivElement>(null);
@@ -40,11 +43,11 @@ export default function Comparer({ lang }: { lang: Lang }) {
   return (
     <section id="recovery" class="sec dark" aria-labelledby="rec-h">
       <div class="wrap">
-        <div class="sec-head rv">
-          <div><span class="eyebrow">{t.rec.eyebrow}</span><h2 id="rec-h" class="h-sec">{t.rec.h1} <em>{t.rec.h2}</em></h2></div>
+        <div class={`sec-head ${rv}`}>
+          <div><span class="eyebrow">{t.rec.eyebrow}</span><H id="rec-h" class="h-sec">{t.rec.h1} <em>{t.rec.h2}</em></H></div>
           <p class="lead">{t.rec.lead}</p>
         </div>
-        <div class="cmp rv" ref={box} style={`--pos:${pos}%`} onPointerDown={down} onPointerMove={(e) => { if (drag.current.on) move(e.clientX); }} onPointerUp={up} onPointerCancel={up}>
+        <div class={`cmp ${rv}`} ref={box} style={`--pos:${pos}%`} onPointerDown={down} onPointerMove={(e) => { if (drag.current.on) move(e.clientX); }} onPointerUp={up} onPointerCancel={up}>
           <div class="cmp-l">
             <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <rect width="800" height="450" style="fill:#151918" />
@@ -92,7 +95,7 @@ export default function Comparer({ lang }: { lang: Lang }) {
           <div class="cmp-handle"><span class="cmp-knob glass-dark"><Icon name="chevrons" /></span></div>
           <div class="cmp-badge glass-dark"><span>{t.rec.sym}</span><b class="k">68%</b><span aria-hidden="true">→</span><b class="g">97%</b></div>
         </div>
-        <div class="cmp-metrics rv">
+        <div class={`cmp-metrics ${rv}`}>
           <div><small>{t.rec.m1}</small><b>68%<i>→</i>97%</b></div>
           <div><small>{t.rec.m2}</small><b>94°<i>→</i>138°</b></div>
           <div><small>{t.rec.m3}</small><b>61%<i>→</i>95%</b></div>

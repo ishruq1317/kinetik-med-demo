@@ -1,0 +1,31 @@
+---
+// Home-page index of the feature pages: an asymmetric editorial grid of links (static HTML, no JavaScript).
+import { FEATURE_PAGES } from '../config/routes.ts';
+import type { Lang } from '../config/types.ts';
+import { T } from '../i18n/copy.ts';
+import { CHROME, PAGE_COPY } from '../i18n/pages.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang], c = CHROME[lang];
+const label = { map: t.nav.map, schedule: t.nav.schedule, recovery: t.nav.recovery, costs: t.nav.costs, team: t.nav.team, stories: t.nav.faq };
+---
+<section class="sec fx" aria-labelledby="fx-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">{c.indexEyebrow}</span><h2 id="fx-h" class="h-sec">{c.indexH1} <em>{c.indexH2}</em></h2></div>
+      <p class="lead">{c.indexLead}</p>
+    </div>
+    <div class="fx-grid">
+      {FEATURE_PAGES.map((p, i) => (
+        <a class={`fx-tile fx-${i + 1} rv`} style={`--d:${i % 3}`} href={p.path[lang]}>
+          <span class="fx-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="fx-chip">{PAGE_COPY[p.key].chip?.[lang]}</span>
+          <h3>{label[p.key as keyof typeof label]}</h3>
+          <p>{PAGE_COPY[p.key].blurb?.[lang]}</p>
+          <span class="fx-go">{c.open}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

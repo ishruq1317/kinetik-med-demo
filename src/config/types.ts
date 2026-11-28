@@ -13,7 +13,7 @@ export interface Program { id: string; rate: number; perWeek: number; mod: strin
 export interface SiteConfig {
   clinic: { name: string; legalName: string; street: string; zip: string; city: string; phone: string; phoneDisp: string; wa: string; email: string; lat: number; lng: number };
   /** Optional portfolio credit in the footer ("Demo crafted by …"). */
-  credit: { show: boolean; name: string };
+  credit: { show: boolean; name: string; url?: string };
   currency: string;
   therapists: Therapist[];
   modalities: Modality[];

@@ -1,0 +1,20 @@
+---
+// Generates every page in both languages from the route table: /, /injury-map/, … and /de/, /de/verletzungskarte/, …
+import type { InferGetStaticPropsType } from 'astro';
+import Base from '../layouts/Base.astro';
+import Page from '../components/Page.astro';
+import { PAGES } from '../config/routes.ts';
+import { PAGE_COPY } from '../i18n/pages.ts';
+
+export function getStaticPaths() {
+  return PAGES.flatMap((p) => (['en', 'de'] as const).map((lang) => ({
+    params: { slug: p.path[lang].replace(/^\/|\/$/g, '') || undefined },
+    props: { lang, key: p.key, alternates: p.path },
+  })));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { lang, key, alternates } = Astro.props as Props;
+---
+<Base lang={lang} path={alternates[lang]} alternates={alternates} home={key === 'home'} title={PAGE_COPY[key].title[lang]} description={PAGE_COPY[key].desc[lang]}>
+  <Page lang={lang} page={key} />
+</Base>

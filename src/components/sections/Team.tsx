@@ -9,19 +9,22 @@ import { tilt, useUI } from '../ui.ts';
 const BIOS = CONTENT.bios as Record<string, { en: string; de: string }>;
 
 /** Staggered magazine collage: 3D-tilt specialist cards + rehab-lab instrument cards. */
-export default function Team({ lang }: { lang: Lang }) {
+export default function Team({ lang, page = false }: { lang: Lang; page?: boolean }) {
   const ui = useUI(lang);
+  // On its own page the section sits above the fold: its heading is the page <h1> and nothing waits for a scroll reveal.
+  const rv = page ? '' : 'rv';
+  const H = page ? 'h1' : 'h2';
   const { t, L } = ui;
   return (
     <section id="team" class="sec" aria-labelledby="team-h" style="background:#ECE9E1">
       <div class="wrap">
-        <div class="sec-head rv">
-          <div><span class="eyebrow">{t.team.eyebrow}</span><h2 id="team-h" class="h-sec">{t.team.h1} <em>{t.team.h2}</em></h2></div>
+        <div class={`sec-head ${rv}`}>
+          <div><span class="eyebrow">{t.team.eyebrow}</span><H id="team-h" class="h-sec">{t.team.h1} <em>{t.team.h2}</em></H></div>
           <p class="lead">{t.team.lead}</p>
         </div>
         <div class="team">
           {CFG.therapists.map((th, i) => (
-            <div class={`${['t1', 't2', 't3'][i % 3]} rv`}>
+            <div class={`${['t1', 't2', 't3'][i % 3]} ${rv}`}>
               <article class="tilt tcard" {...tilt}>
                 <div class={`portrait ${th.pcls}`}>
                   <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -49,7 +52,7 @@ export default function Team({ lang }: { lang: Lang }) {
             </div>
           ))}
           {CONTENT.lab.map((l, i) => (
-            <div class={`${['l1', 'l2', 'l3', 'l4'][i % 4]} rv`}>
+            <div class={`${['l1', 'l2', 'l3', 'l4'][i % 4]} ${rv}`}>
               <article class={l.cls} {...tilt}>
                 {i === 2 && (
                   <div class="lmedia">
